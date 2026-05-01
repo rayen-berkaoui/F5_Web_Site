@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ghassen Architect</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Lora:wght@600&family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- ============================= -->
+  <!-- INTRO ANIMATION               -->
+  <!-- ============================= -->
+<div id="intro">
+    <div id="f5-box">
+        <img id="f5-logo" class="f5-logo-img" src="logo.png.png" alt="F5 Logo">
+        <p class="f5-subtitle">Refresh Your Space</p>
+    </div>
+
+    <!-- Architect frame -->
+<div id="frame-wrapper">
+    <div id="frame">
+        <div class="line top"></div>
+        <div class="line right"></div>
+        <div class="line bottom"></div>
+        <div class="line left"></div>
+    </div>
+</div>
+  <div id="wipe"></div>  
+</div>
+  <!-- ============================= -->
+  <!-- HEADER / NAVIGATION           -->
+  <!-- ============================= -->
+  <header class="header">
+    <div class="logo">
+      <img src="logo.png.png" alt="F5 Logo" class="logo-img">
+      <span class="logo-text">F5</span> <span>STUDIO</span>
+    </div>
+
+    <nav class="navbar">
+      <a href="#home">Home</a>
+      <a href="#projects">Projects</a>
+      <a href="#portfolio">Portfolio</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+
+  <!-- ============================= -->
+  <!-- HERO SECTION WITH VIDEO       -->
+  <!-- ============================= -->
+  <section id="home" class="hero">
+    <!-- From Uiverse.io by ryota1231 --> 
+<button class="animated-button" id="scrollBtn">
+  <svg xmlns="http://www.w3.org/2000/svg" class="arr-2" viewBox="0 0 24 24">
+    <path d="M7 10l5 5 5-5z"></path>
+  </svg>
+  <svg xmlns="http://www.w3.org/2000/svg" class="arr-1" viewBox="0 0 24 24">
+    <path d="M7 10l5 5 5-5z"></path>
+  </svg>
+</button>
+
+    <video id="heroVideo" class="hero-video" autoplay muted playsinline loop>
+      <source src="vid.mp4" type="video/mp4">
+    </video>
+    
+    <div class="hero-overlay"></div>
+  </section>
+
+  <!-- ============================= -->
+  <!-- PROJECTS SECTION              -->
+  <!-- ============================= -->
+  <section id="projects" class="section projects-enhanced">
+    <div class="section-header">
+      <h2 class="section-title">Featured Projects</h2>
+      <div class="title-underline"></div>
+    </div>
+    
+    <div class="carousel-container">
+      <button class="carousel-btn prev-btn" aria-label="Previous project">&#8249;</button>
+      
+      <div class="carousel-track" id="carouselTrack">
+        <div class="project-card carousel-card" id="dar-nawara-card">
+          <div class="project-thumb" style="background-image:url('nawaracover.jpg')"></div>
+          <div class="project-info">
+            <h3 class="project-name">DAR NAWARA</h3>
+            <p class="project-desc">Traditional Djerbian Architecture</p>
+          </div>
+        </div>
+        <div class="project-card carousel-card">
+          <div class="project-thumb" style="background-image:url('Projet1/1.png')"></div>
+          <div class="project-info">
+            <h3 class="project-name">Project 1</h3>
+            <p class="project-desc">Modern Design Excellence</p>
+          </div>
+        </div>
+        <div class="project-card carousel-card">
+          <div class="project-thumb" style="background-image:url('Projet2/1.png')"></div>
+          <div class="project-info">
+            <h3 class="project-name">Project 2</h3>
+            <p class="project-desc">Contemporary Innovation</p>
+          </div>
+        </div>
+        <div class="project-card carousel-card">
+          <div class="project-thumb" style="background-image:url('Projet3/1.png')"></div>
+          <div class="project-info">
+            <h3 class="project-name">Project 3</h3>
+            <p class="project-desc">Elegant Spaces Design</p>
+          </div>
+        </div>
+      </div>
+      
+      <button class="carousel-btn next-btn" aria-label="Next project">&#8250;</button>
+    </div>
+    
+    <div class="carousel-dots" id="carouselDots"></div>
+  </section>
+
+
+  <!-- ============================= -->
+  <!-- ABOUT SECTION (PERFECTLY CENTERED) -->
+  <!-- ============================= -->
+  <section id="about" class="section about-enhanced">
+    <div class="about-center-wrapper">
+      <div class="about-center-content">
+        <!-- Centered Divider Top -->
+        <div class="divider-decorative top"></div>
+
+        <!-- Centered Title -->
+        <h2 class="about-center-title">About Ghassen</h2>
+
+        <!-- Centered Paragraph -->
+        <p class="about-center-text">
+            Ghassen is a passionate architect specializing in modern & structural design.
+            With years of experience crafting innovative spaces, this portfolio showcases his visionary projects, 
+            detailed architectural plans, and unique design philosophy that transforms dreams into reality.
+        </p>
+
+        <!-- Centered Divider Middle -->
+        <div class="divider-decorative middle"></div>
+
+        <!-- Stats Cards with Hover Effects -->
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-number">50+</div>
+            <div class="stat-label">Projects Completed</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number">10+</div>
+            <div class="stat-label">Years Experience</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number">100%</div>
+            <div class="stat-label">Client Satisfaction</div>
+          </div>
+        </div>
+
+        <!-- Centered Divider Bottom -->
+        <div class="divider-decorative bottom"></div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================= -->
+  <!-- PORTFOLIO SECTION (F5 ART)   -->
+  <!-- ============================= -->
+  <section id="portfolio" class="section portfolio-section">
+    <div class="section-header portfolio-header">
+      <h2 class="section-title">Portfolio — F5 Art</h2>
+      <div class="title-underline"></div>
+    </div>
+    
+    <p class="portfolio-intro">
+      Architectural boards and artistic visualizations showcasing the vision and creativity behind each project.
+    </p>
+
+    <!-- Responsive Grid Gallery -->
+    <div class="portfolio-grid" id="portfolioGrid">
+      <!-- Gallery items will be inserted here by JavaScript, or static items below -->
+      
+      <!-- Placeholder items - replace with your actual portfolio images -->
+      <div class="portfolio-item" data-src="portfolio/1.jpg" data-title="Architectural Vision 1">
+        <div class="portfolio-image" style="background-image: url('portfolio/1-thumb.jpg');">
+          <div class="portfolio-overlay">
+            <span class="portfolio-title-overlay">Architectural Vision 1</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="portfolio-item" data-src="portfolio/2.jpg" data-title="Architectural Vision 2">
+        <div class="portfolio-image" style="background-image: url('portfolio/2-thumb.jpg');">
+          <div class="portfolio-overlay">
+            <span class="portfolio-title-overlay">Architectural Vision 2</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="portfolio-item" data-src="portfolio/3.jpg" data-title="Architectural Vision 3">
+        <div class="portfolio-image" style="background-image: url('portfolio/3-thumb.jpg');">
+          <div class="portfolio-overlay">
+            <span class="portfolio-title-overlay">Architectural Vision 3</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="portfolio-item" data-src="portfolio/4.jpg" data-title="Architectural Vision 4">
+        <div class="portfolio-image" style="background-image: url('portfolio/4-thumb.jpg');">
+          <div class="portfolio-overlay">
+            <span class="portfolio-title-overlay">Architectural Vision 4</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="portfolio-item" data-src="portfolio/5.jpg" data-title="Architectural Vision 5">
+        <div class="portfolio-image" style="background-image: url('portfolio/5-thumb.jpg');">
+          <div class="portfolio-overlay">
+            <span class="portfolio-title-overlay">Architectural Vision 5</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="portfolio-item" data-src="portfolio/6.jpg" data-title="Architectural Vision 6">
+        <div class="portfolio-image" style="background-image: url('portfolio/6-thumb.jpg');">
+          <div class="portfolio-overlay">
+            <span class="portfolio-title-overlay">Architectural Vision 6</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ============================= -->
+  <!-- PORTFOLIO MODAL VIEWER        -->
+  <!-- ============================= -->
+  <div id="portfolioModal" class="portfolio-modal" aria-hidden="true">
+    <div class="portfolio-modal-content">
+      <!-- Close Button -->
+      <button class="modal-close" id="modalClose" aria-label="Close modal">✕</button>
+
+      <!-- Image Display Area -->
+      <div class="modal-image-container">
+        <img id="modalImage" src="" alt="Portfolio image" class="modal-image">
+      </div>
+
+      <!-- Modal Footer with Title & Navigation -->
+      <div class="modal-footer">
+        <h3 id="modalTitle" class="modal-title">Title</h3>
+        
+        <div class="modal-controls">
+          <button class="modal-nav-btn prev-btn" id="modalPrev" aria-label="Previous image">‹</button>
+          <span id="modalCounter" class="modal-counter">1 / 6</span>
+          <button class="modal-nav-btn next-btn" id="modalNext" aria-label="Next image">›</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================= -->
+  <!-- CONTACT SECTION               -->
+  <!-- ============================= -->
+ <section id="contact" class="section contact-enhanced">
+    <div class="contact-container">
+      <div class="section-header">
+        <h2 class="section-title">Get In Touch</h2>
+        <div class="title-underline"></div>
+      </div>
+      <p class="section-text contact-intro">
+          Ready to bring your architectural vision to life? Let's collaborate and create something extraordinary together.
+      </p>
+
+      <div class="contact-grid">
+        <div class="contact-card">
+          <div class="contact-icon">✉</div>
+          <h3>Email</h3>
+          <p><a href="mailto:ghassen@example.com">ghassen@example.com</a></p>
+        </div>
+        <div class="contact-card">
+          <div class="contact-icon">📱</div>
+          <h3>Phone</h3>
+          <p><a href="tel:+21600000000">+216 XX XXX XXX</a></p>
+        </div>
+        <div class="contact-card">
+          <div class="contact-icon">📍</div>
+          <h3>Location</h3>
+          <p>Djerba, Tunisia</p>
+        </div>
+      </div>
+    </div>
+</section>
+
+  <!-- ============================= -->
+  <!-- FOOTER                        -->
+  <!-- ============================= -->
+  <footer class="footer">
+    <p>© 2025 Ghassen Architect — All Rights Reserved.</p>
+  </footer>
+<div id="dar-panel-overlay" aria-hidden="true">
+  <div id="dar-panel" role="dialog" aria-modal="true" aria-label="DAR NAWARA project viewer">
+    <button id="dar-close" class="dar-btn dar-close" aria-label="Close project">✕</button>
+
+    <div class="dar-header">
+      <h2>DAR NAWARA</h2>
+      <p class="dar-sub">A modern reinterpretation — Refresh by F5</p>
+    </div>
+
+    <div class="dar-carousel-wrap">
+      <button class="dar-btn dar-prev" aria-label="Previous">‹</button>
+
+      <div class="dar-track" id="dar-track" tabindex="0" role="list">
+        <!-- images are injected by JS -->
+      </div>
+
+      <button class="dar-btn dar-next" aria-label="Next">›</button>
+    </div>
+
+    <div class="dar-footer">
+      <div class="dar-dots" id="dar-dots" aria-hidden="true"></div>
+    </div>
+  </div>
+</div>
+
+  <!-- Scripts -->
+  <script src="script.js"></script>
+</body>
+</html>
