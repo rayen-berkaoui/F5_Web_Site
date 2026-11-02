@@ -1,0 +1,6 @@
+before-mobile        perf 64 | a11y 95 | best-practices 100 | seo 100 | LCP 15.5 s | TBT 210 ms | CLS 0 | Total size was 3,218 KiB
+before-desktop       perf 100 | a11y 95 | best-practices 100 | seo 100 | LCP 0.6 s | TBT 0 ms | CLS 0.001 | Total size was 3,218 KiB
+after-task1-mobile   perf 84 | a11y 95 | best-practices 100 | seo 100 | LCP 3.5 s | TBT 0 ms | CLS 0 | Total size was 348 KiB
+after-task1-desktop  perf 100 | a11y 95 | best-practices 100 | seo 100 | LCP 0.7 s | TBT 0 ms | CLS 0.001 | Total size was 396 KiB
+final-mobile         perf 93 | a11y 95 | best-practices 100 | seo 100 | LCP 2.7 s | TBT 160 ms | CLS 0.007 | Total size was 352 KiB
+final-desktop        perf 98 | a11y 95 | best-practices 100 | seo 100 | LCP 0.8 s | TBT 0 ms | CLS 0.001 | Total size was 401 KiB

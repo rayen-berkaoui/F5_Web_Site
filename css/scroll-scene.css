@@ -1,0 +1,198 @@
+/* =============================================================
+   F5 SCROLL SCENE — loader + per-section line figures
+   Purely additive: only introduces new selectors (.loader*,
+   .scene-figure*) plus a couple of stacking rules that keep each
+   section's own text painting above its new line figure. Nothing
+   in style.css is restyled from here. See js/scroll-scene.js.
+   ============================================================= */
+
+/* ---------------------------------------------------------
+   LOADER
+   --------------------------------------------------------- */
+.loader{
+  position:fixed; inset:0; z-index:2000;
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  gap:34px;
+  background:var(--bg);
+  overflow:hidden;
+}
+.loader-grid{
+  position:absolute; inset:0;
+  background-image:
+    linear-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size:64px 64px;
+  opacity:.6;
+}
+
+/* A warm, low pool of light behind the mark while it draws — a desk
+   lamp over the drafting table, not a spotlight. Pure opacity fade
+   in CSS; the gentle breathing scale while the pen is active is
+   driven from Loader.drawMark() in js/scroll-scene.js. */
+.loader-glow{
+  position:absolute; left:50%; top:50%; width:min(70vw,620px); aspect-ratio:1;
+  transform:translate(-50%,-50%);
+  background:radial-gradient(circle, rgba(185,167,143,.5) 0%, rgba(185,167,143,.16) 45%, rgba(185,167,143,0) 72%);
+  opacity:0; pointer-events:none;
+}
+
+/* The two drafting rules that open the intro: one drawn in from the
+   left edge, one from the right, framing the mark top and bottom
+   before it assembles. transform-origin + scaleX (not a translateX
+   slide) so each reads as a ruler LINE being drawn across the screen,
+   not a shape sliding into place. */
+.loader-rule{
+  position:absolute; left:0; right:0; height:1px; background:var(--line-strong);
+  transform:scaleX(0);
+}
+.loader-rule-left{ top:32%; transform-origin:0% 50%; }
+.loader-rule-right{ top:68%; transform-origin:100% 50%; }
+
+.loader-svg{ position:relative; width:min(60vw,460px); height:auto; overflow:visible; }
+.loader-svg use.loader-static{
+  fill:none; stroke:var(--ink); stroke-width:var(--pencil); stroke-linecap:round; stroke-linejoin:round;
+  vector-effect:non-scaling-stroke;
+  opacity:0;
+}
+
+/* The mark's 6 paths, cloned live from #f5-mark and drawn in with
+   stroke-dasharray/dashoffset — see Loader.buildStrokes() in
+   js/scroll-scene.js. Once fully drawn the group gains .is-resolved,
+   which crossfades the pencil line to the brand's brass tone (sketch
+   resolving into the finished mark) via this same transition. */
+.loader-stroke{
+  fill:none; stroke:var(--ink); stroke-width:var(--pencil); stroke-linecap:round; stroke-linejoin:round;
+  vector-effect:non-scaling-stroke;
+  transition:stroke .45s var(--ease), filter .45s var(--ease);
+}
+.loader-strokes.is-resolved .loader-stroke{
+  stroke:var(--brass-deep);
+  filter:drop-shadow(0 0 5px rgba(163,144,111,.55));
+}
+/* During the handoff flight the brass eases back to the header's pencil
+   colour, so the swap to the real header mark on landing is invisible.
+   The glow rides along, fading to nothing over the same transition so
+   the mark lands flat, matching the header's own ungapped linework. */
+.loader-strokes.is-landing .loader-stroke{ stroke:var(--ink); filter:drop-shadow(0 0 0 rgba(163,144,111,0)); }
+
+/* Corner registration ticks — the same small crosshair language as
+   the Portfolio section's title-block figure — fade in as a "drafting
+   setup" beat just before the mark starts drawing, fade out once it's
+   done. Pure opacity, no dasharray: they're a static prop, not part
+   of the drawn silhouette. */
+.loader-guides{ opacity:0; }
+.loader-guide{
+  fill:none; stroke:var(--brass-deep); stroke-width:1.1;
+  vector-effect:non-scaling-stroke;
+}
+
+/* The traveling "pen" — repositioned every animation frame to the
+   exact point currently being drawn (see trackPen() in
+   js/scroll-scene.js). A soft glow keeps it from reading as a stray
+   dot; it only exists while a stroke is actively drawing. */
+.loader-pen{
+  fill:var(--brass-deep); opacity:0;
+  filter:drop-shadow(0 0 3px rgba(185,167,143,.85));
+}
+
+/* static fallback: reduced motion, GSAP failing to load, or a
+   fast repeat-visit — the mark never draws, it just fades in whole */
+.loader.is-static .loader-strokes,
+.loader.is-static .loader-guides,
+.loader.is-static .loader-pen,
+.loader.is-static .loader-glow{ display:none; }
+.loader.is-static .loader-svg use.loader-static{ opacity:1; }
+.loader.is-static .loader-rule{ transform:scaleX(1); }
+
+.loader-caption-wrap{ position:relative; display:flex; flex-direction:column; align-items:center; gap:8px; }
+.loader-caption{
+  position:relative; font-family:var(--font-mono); font-size:12px; letter-spacing:.16em;
+  text-transform:uppercase; color:var(--stone);
+  clip-path:inset(0 100% 0 0);
+  transition:clip-path .6s var(--ease);
+}
+.loader-caption.is-visible{ clip-path:inset(0 0 0 0); }
+.loader-caption-rule{ width:min(52vw,300px); height:8px; overflow:visible; }
+.loader-caption-rule line{
+  stroke:var(--ink); stroke-width:var(--pencil); stroke-linecap:round; vector-effect:non-scaling-stroke;
+}
+
+/* Title-block annotations in the two bottom corners: the real preload
+   meter (fonts, page load, featured covers — see startPreload() in
+   js/scroll-scene.js) and a Skip control. Both only appear while the
+   full sequence is actually playing (.is-playing); the static and
+   repeat-visit fades are over before they'd matter. */
+.loader-pct, .loader-skip{
+  position:absolute; bottom:28px; z-index:2;
+  font-family:var(--font-mono); font-size:11px; letter-spacing:.14em; text-transform:uppercase;
+  color:var(--stone); opacity:0; transition:opacity .4s var(--ease), color .3s var(--ease);
+}
+.loader-pct{ left:var(--gutter); font-variant-numeric:tabular-nums; }
+.loader-skip{ right:var(--gutter); padding:6px 0; border-bottom:1px solid var(--line-strong); }
+.loader-skip:hover, .loader-skip:focus-visible{ color:var(--ink); border-bottom-color:var(--ink); }
+.loader.is-playing .loader-pct, .loader.is-playing .loader-skip{ opacity:1; }
+
+@media (max-width:760px){
+  .loader-svg{ width:min(72vw,300px); }
+  .loader-rule-left{ top:30%; }
+  .loader-rule-right{ top:70%; }
+}
+
+/* ---------------------------------------------------------
+   SCENE FIGURES — small independent line studies, one per
+   section, injected by Scene in scroll-scene.js. The hero's
+   own house SVG (#blueprint) is untouched and still the first
+   thing you see; these are separate sketches lower down, each
+   with its own scroll trigger, so several distinct structures
+   draw and undraw as you pass them rather than one shape
+   stretched — and re-morphed — across the whole page.
+   --------------------------------------------------------- */
+.hero, .section, .footer{ position:relative; z-index:2; }
+
+/* Positioning contexts for the figures mounted beside each
+   section's heading (see FIGURES in scroll-scene.js). A plain
+   absolute z-index:0 child does NOT reliably paint behind plain
+   static text (an auto/0-stacked positioned box still paints
+   after non-positioned in-flow content) so the actual heading
+   elements are lifted onto their own explicit stacking level —
+   same trick the hero already uses for .hero-inner vs .blueprint. */
+.section-frame, .about-head{ position:relative; }
+.section-frame > *, .about-head > *, .contact-inner > *{ position:relative; z-index:1; }
+
+.scene-figure{
+  position:absolute; z-index:0; top:-18px;
+  width:clamp(150px,17vw,230px); height:auto;
+  opacity:.4; pointer-events:none;
+}
+.scene-figure path{
+  fill:none; stroke:var(--ink); stroke-width:1.15;
+  stroke-linecap:round; stroke-linejoin:round;
+  vector-effect:non-scaling-stroke;
+}
+.scene-figure.figure-plan{ right:clamp(-40px,-4vw,-10px); }
+.scene-figure.figure-section{ right:clamp(-60px,-8vw,-20px); top:-8px; }
+.scene-figure.figure-compass{ right:clamp(-70px,-7vw,-30px); width:clamp(110px,13vw,170px); }
+.scene-figure.figure-stamp{
+  top:-4px; right:0;
+  width:clamp(96px,10vw,140px); opacity:.5;
+}
+.scene-figure.figure-stamp path{ stroke:var(--cream); stroke-width:1; }
+
+@media (max-width:760px){
+  .scene-figure{ display:none; }
+  /* The compass is the one figure kept on phones, so the technical-line
+     language doesn't vanish entirely below 760px. It sits in the Portfolio
+     section's top padding, hanging off the right edge, behind the heading
+     block but clear of its glyphs: the eyebrow is short and left-aligned
+     and the title starts ~41px into the frame, which is where this ends.
+     Lighter than on desktop because it's much closer to the text here. */
+  .scene-figure.figure-compass{ display:block; top:-84px; right:-6px; width:104px; opacity:.28; }
+}
+
+@media (prefers-reduced-motion: reduce){
+  .loader-stroke, .loader-guides, .loader-pen, .loader-glow{ display:none; }
+  .loader-svg use.loader-static{ opacity:1; }
+  .loader-rule{ transform:scaleX(1); }
+  .loader-caption{ clip-path:inset(0 0 0 0); }
+  .scene-figure{ display:none; }
+}

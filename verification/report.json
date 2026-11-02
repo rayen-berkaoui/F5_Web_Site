@@ -1,0 +1,458 @@
+{
+  "8.2 mark draws to completion (all 6 strokes at offset 0)": {
+    "pass": true,
+    "detail": {
+      "count": 6,
+      "offsets": [
+        "0px",
+        "0px",
+        "0px",
+        "0px",
+        "0px",
+        "0px"
+      ],
+      "dash": [
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none"
+      ]
+    }
+  },
+  "8.2 no gaps: ink found under every sampled path point": {
+    "pass": true,
+    "detail": "366/366 points inked"
+  },
+  "8.3 header mark hidden during the whole flight (no double image)": {
+    "pass": true,
+    "detail": {
+      "framesObserved": 760,
+      "hdrOpacityAfter": "1"
+    }
+  },
+  "8.3 loader glyph lands on the header slot": {
+    "pass": true,
+    "detail": {
+      "lastLoaderGlyph": [
+        94.3,
+        26.6,
+        22.1,
+        20.6
+      ],
+      "headerUse": [
+        94.3,
+        26.6,
+        22.2,
+        20.7
+      ],
+      "delta_left_top_w_h": [
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "8.3 body.is-locked gone within 5s": {
+    "pass": true,
+    "detail": "unlocked at 4197 ms after navigation start (DOMContentLoaded at 398 ms → 3799 ms after DCL)"
+  },
+  "8.1 zero console errors / page errors on load (desktop 1440)": {
+    "pass": true,
+    "detail": {
+      "errors": [],
+      "failedRequests": []
+    }
+  },
+  "8.1 zero console warnings on load (desktop 1440)": {
+    "pass": true,
+    "detail": {
+      "warnings": []
+    }
+  },
+  "8.4 skip-button cuts the intro and releases the page": {
+    "pass": true,
+    "detail": {
+      "releasedMs": 68,
+      "focusAfter": "brand",
+      "scrollYAfterWheel": 600,
+      "errors": []
+    }
+  },
+  "8.4 escape cuts the intro and releases the page": {
+    "pass": true,
+    "detail": {
+      "releasedMs": 9,
+      "focusAfter": "brand",
+      "scrollYAfterWheel": 600,
+      "errors": []
+    }
+  },
+  "8.5 Dar Nawara viewer @1440: open / arrows / wheel / keyboard / close": {
+    "pass": true,
+    "detail": {
+      "rendered": {
+        "src": "1-800.avif",
+        "w": 626,
+        "natural": 612
+      },
+      "steps": [
+        [
+          "open",
+          true,
+          "01"
+        ],
+        [
+          "next-btn",
+          "02"
+        ],
+        [
+          "ArrowDown",
+          "03"
+        ],
+        [
+          "ArrowRight",
+          "04"
+        ],
+        [
+          "wheel-down",
+          "05"
+        ],
+        [
+          "wheel-up",
+          "04"
+        ],
+        [
+          "ArrowUp",
+          "03"
+        ],
+        [
+          "prev-btn",
+          "02"
+        ],
+        [
+          "End",
+          "20"
+        ],
+        [
+          "Home",
+          "01"
+        ],
+        [
+          "Escape-close",
+          {
+            "open": false,
+            "hidden": "true",
+            "locked": false,
+            "focus": "darCard"
+          }
+        ],
+        [
+          "reopen",
+          true,
+          "01"
+        ],
+        [
+          "close-btn",
+          {
+            "open": false,
+            "locked": false,
+            "focus": "darCard"
+          }
+        ]
+      ]
+    }
+  },
+  "8.5 Butterflackes viewer @1440: open / arrows / wheel / keyboard / close": {
+    "pass": true,
+    "detail": {
+      "rendered": {
+        "src": "1-1200.avif",
+        "w": 1040,
+        "natural": 1040
+      },
+      "steps": [
+        [
+          "open",
+          true,
+          "01"
+        ],
+        [
+          "next-btn",
+          "02"
+        ],
+        [
+          "ArrowDown",
+          "03"
+        ],
+        [
+          "ArrowRight",
+          "04"
+        ],
+        [
+          "wheel-down",
+          "04"
+        ],
+        [
+          "wheel-up",
+          "03"
+        ],
+        [
+          "ArrowUp",
+          "02"
+        ],
+        [
+          "prev-btn",
+          "01"
+        ],
+        [
+          "End",
+          "04"
+        ],
+        [
+          "Home",
+          "01"
+        ],
+        [
+          "Escape-close",
+          {
+            "open": false,
+            "hidden": "true",
+            "locked": false,
+            "focus": "butterflackesCard"
+          }
+        ],
+        [
+          "reopen",
+          true,
+          "01"
+        ],
+        [
+          "close-btn",
+          {
+            "open": false,
+            "locked": false,
+            "focus": "butterflackesCard"
+          }
+        ]
+      ]
+    }
+  },
+  "8.5 console clean during viewer tests @1440": {
+    "pass": true,
+    "detail": {
+      "errors": [],
+      "warnings": [],
+      "failed": []
+    }
+  },
+  "8.5 Dar Nawara viewer @390: open / arrows / wheel / keyboard / close": {
+    "pass": true,
+    "detail": {
+      "rendered": {
+        "src": "1-800.avif",
+        "w": 342,
+        "natural": 390
+      },
+      "steps": [
+        [
+          "open",
+          true,
+          "01"
+        ],
+        [
+          "next-btn",
+          "02"
+        ],
+        [
+          "ArrowDown",
+          "03"
+        ],
+        [
+          "ArrowRight",
+          "04"
+        ],
+        [
+          "wheel-down",
+          "05"
+        ],
+        [
+          "wheel-up",
+          "04"
+        ],
+        [
+          "ArrowUp",
+          "03"
+        ],
+        [
+          "prev-btn",
+          "02"
+        ],
+        [
+          "End",
+          "20"
+        ],
+        [
+          "Home",
+          "01"
+        ],
+        [
+          "Escape-close",
+          {
+            "open": false,
+            "hidden": "true",
+            "locked": false,
+            "focus": "darCard"
+          }
+        ],
+        [
+          "reopen",
+          true,
+          "01"
+        ],
+        [
+          "close-btn",
+          {
+            "open": false,
+            "locked": false,
+            "focus": "darCard"
+          }
+        ]
+      ]
+    }
+  },
+  "8.5 Butterflackes viewer @390: open / arrows / wheel / keyboard / close": {
+    "pass": true,
+    "detail": {
+      "rendered": {
+        "src": "1-800.avif",
+        "w": 342,
+        "natural": 390
+      },
+      "steps": [
+        [
+          "open",
+          true,
+          "01"
+        ],
+        [
+          "next-btn",
+          "02"
+        ],
+        [
+          "ArrowDown",
+          "03"
+        ],
+        [
+          "ArrowRight",
+          "04"
+        ],
+        [
+          "wheel-down",
+          "04"
+        ],
+        [
+          "wheel-up",
+          "03"
+        ],
+        [
+          "ArrowUp",
+          "02"
+        ],
+        [
+          "prev-btn",
+          "01"
+        ],
+        [
+          "End",
+          "04"
+        ],
+        [
+          "Home",
+          "01"
+        ],
+        [
+          "Escape-close",
+          {
+            "open": false,
+            "hidden": "true",
+            "locked": false,
+            "focus": "butterflackesCard"
+          }
+        ],
+        [
+          "reopen",
+          true,
+          "01"
+        ],
+        [
+          "close-btn",
+          {
+            "open": false,
+            "locked": false,
+            "focus": "butterflackesCard"
+          }
+        ]
+      ]
+    }
+  },
+  "8.5 console clean during viewer tests @390": {
+    "pass": true,
+    "detail": {
+      "errors": [],
+      "warnings": [],
+      "failed": []
+    }
+  },
+  "8.6 prefers-reduced-motion: loads, unlocks, usable": {
+    "pass": true,
+    "detail": {
+      "unlockMs": 498,
+      "loader": "none",
+      "staticMark": "1",
+      "reveal": "1",
+      "figures": 0,
+      "smooth": "auto",
+      "cursorTransition": "1e-06s",
+      "viewer": {
+        "open": true,
+        "cur": "02"
+      },
+      "scrollY": 2400,
+      "errors": []
+    }
+  },
+  "8.7 GSAP CDN blocked: loads, unlocks, usable": {
+    "pass": true,
+    "detail": {
+      "unlockMs": 20,
+      "gsap": "undefined",
+      "loader": "none",
+      "headerMark": "1",
+      "viewer": {
+        "open": true,
+        "cur": "02"
+      },
+      "scrollY": 1500,
+      "consoleErrors": [
+        "Failed to load resource: net::ERR_FAILED",
+        "Failed to load resource: net::ERR_FAILED"
+      ],
+      "note": "only the blocked-script network errors are expected here"
+    }
+  },
+  "8.7 GSAP CDN HUNG (never responds): failsafe releases page, viewers still work": {
+    "pass": true,
+    "detail": {
+      "readyStateDuringHang": "loading",
+      "failsafeReleasedAfterMs": 6189,
+      "readyState": "loading",
+      "navReady": true,
+      "locked": true,
+      "viewerOpened": true,
+      "lockedAfterClose": false
+    }
+  }
+}

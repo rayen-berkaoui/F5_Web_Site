@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>F5 Architects Studio — Refresh Your Space</title>
+<meta name="description" content="F5 Architects Studio, led by Ghassen Berkaoui — architecture, transformation and contemporary living. Featuring Dar Nawara, a vernacular Djerbian villa reimagined, and Butterflackes, a retail architecture project.">
+
+<meta name="theme-color" content="#F4EEE5">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/brand/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/brand/apple-touch-icon-180.png">
+
+<!-- TODO (pre-launch): the site's public domain is not known yet.
+     https://www.f5architects.studio/ below is a placeholder that matches
+     the placeholder email in the Contact section — replace every
+     occurrence (canonical, og:url, og:image, twitter:image, and the
+     url/logo/image fields in the JSON-LD further down) with the real
+     origin before going live. Social crawlers need absolute URLs. -->
+<link rel="canonical" href="https://www.f5architects.studio/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="F5 Architects Studio">
+<meta property="og:url" content="https://www.f5architects.studio/">
+<meta property="og:title" content="F5 Architects Studio — Refresh Your Space">
+<meta property="og:description" content="F5 Architects Studio, led by Ghassen Berkaoui — architecture, transformation and contemporary living in Djerba, Tunisia. Featuring Dar Nawara, a vernacular Djerbian villa reimagined, and Butterflackes, a retail architecture project.">
+<meta property="og:image" content="https://www.f5architects.studio/assets/brand/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="F5 Architects Studio — Refresh Your Space">
+<meta name="twitter:description" content="Architecture, transformation and contemporary living — F5 Architects Studio, Djerba, Tunisia. Featuring Dar Nawara and Butterflackes.">
+<meta name="twitter:image" content="https://www.f5architects.studio/assets/brand/og-image.jpg">
+
+<!-- Structured data. TODO (pre-launch): "sameAs" (social profiles),
+     "telephone" and "email" are deliberately NOT filled in — add them
+     here once the studio's real details are known, e.g.
+       "sameAs": ["https://www.instagram.com/…"],
+       "telephone": "+216 …",
+       "email": "…@…"
+     Nothing here is invented: the founder, place and slogan are the
+     ones already on the page. -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": ["ProfessionalService", "Architect"],
+  "name": "F5 Architects Studio",
+  "slogan": "Refresh Your Space",
+  "description": "Architecture, transformation and contemporary living — reimagining what already stands rather than starting from nothing.",
+  "url": "https://www.f5architects.studio/",
+  "logo": "https://www.f5architects.studio/assets/brand/f5-logo-512.png",
+  "image": "https://www.f5architects.studio/assets/brand/og-image.jpg",
+  "founder": {
+    "@type": "Person",
+    "name": "Ghassen Berkaoui",
+    "jobTitle": "Architect"
+  },
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Djerba",
+    "addressCountry": "TN"
+  },
+  "areaServed": {
+    "@type": "Place",
+    "name": "Djerba, Tunisia"
+  }
+}
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="css/scroll-scene.css">
+</head>
+<body class="is-locked">
+
+<!-- ============================================================
+     SHARED SVG SYMBOLS — the F5 mark, traced from the brand PNG's
+     actual silhouette (chamfered frame + spiral hook) as six pencil
+     strokes: outer outline, F stem divider, top bar + rounded
+     corner, the S-curve spine of the "5", the inner hook curve, and
+     the base step. Redrawn as line art (not the raster's flat gold
+     fill) so it can be stroked and animated consistently everywhere
+     it appears. The static symbol below is reused via <use> for
+     header/footer; the intro builds its own copy of the same six
+     strokes so each path can be animated individually. The raster
+     original lives at assets/brand/f5-logo.png (source for the
+     favicon / touch-icon / 512px derivatives beside it).
+     ============================================================ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="f5-mark" viewBox="0 0 200 186">
+    <path d="M30.8,0 L189,0 L189,88.5 A66.2,66.2 0 0 1 155.8,185.5 L0,185.5 L0,30.2 Z" />
+    <path d="M53,46 L53,185.5" />
+    <path d="M53,46 L171.2,46 C181.3,46 189,51 189,64.8" />
+    <path d="M53,99.8 C60,113.5 65,118.5 70.2,114.8 C96.3,94.8 131.3,77.3 153.8,67.2 C166.3,63 178.8,63 189,64.8" />
+    <path d="M120,96 C136.3,97.3 148.8,103.5 157.2,114.8 C164.3,123.5 169.3,134.8 171,147.2 C171.3,155.3 169.8,164.8 165.5,172.3 C161.8,178.8 158.8,182 155.8,185.5" />
+    <path d="M53,139.8 L129.2,139.8 L155.8,185.5" />
+  </symbol>
+</svg>
+
+<!-- ============================================================
+     LOADER — two long drafting rules are drawn in from the far left
+     and right screen edges, then the F5 mark is drawn stroke by
+     stroke (same stroke-dasharray/dashoffset technique as the hero's
+     #blueprint house and the per-section Scene figures below) with a
+     traveling pen dot and corner registration ticks. A small meter
+     (#loaderPct) shows the page's real preload; once the mark is
+     drawn and the preload is done, the linework resolves from pencil
+     to brass and flies into the header logo slot. Skip / Escape cut
+     it short. See js/scroll-scene.js (Loader). The strokes are real
+     clones of the SAME #f5-mark paths above (cloned at runtime, not
+     retraced), so the drawn result is pixel-identical to the
+     header/footer mark. A plain <use> of #f5-mark is the static
+     fallback shown when motion is reduced, on a repeat visit, or if
+     GSAP fails to load.
+     ============================================================ -->
+<div id="loader" class="loader" role="status" aria-label="F5 Architects Studio is loading">
+  <div class="loader-grid" aria-hidden="true"></div>
+  <div class="loader-glow" id="loaderGlow" aria-hidden="true"></div>
+  <div class="loader-rule loader-rule-left" id="loaderRuleLeft" aria-hidden="true"></div>
+  <div class="loader-rule loader-rule-right" id="loaderRuleRight" aria-hidden="true"></div>
+  <svg id="loaderSvg" class="loader-svg" viewBox="0 0 200 186" aria-hidden="true">
+    <use href="#f5-mark" class="loader-static"></use>
+    <g id="loaderGuides" class="loader-guides" aria-hidden="true">
+      <path class="loader-guide" d="M-21,-14 L-7,-14 M-14,-21 L-14,-7" />
+      <path class="loader-guide" d="M207,-14 L221,-14 M214,-21 L214,-7" />
+      <path class="loader-guide" d="M-21,200 L-7,200 M-14,193 L-14,207" />
+      <path class="loader-guide" d="M207,200 L221,200 M214,193 L214,207" />
+    </g>
+    <g id="loaderStrokes" class="loader-strokes"></g>
+    <circle id="loaderPen" class="loader-pen" r="3"></circle>
+  </svg>
+  <p class="loader-caption-wrap" aria-hidden="true">
+    <span class="loader-caption" id="loaderCaption">F5 Architects Studio</span>
+    <svg class="loader-caption-rule" viewBox="0 0 200 10" preserveAspectRatio="none" aria-hidden="true">
+      <line id="loaderCaptionLine" x1="1" y1="5" x2="199" y2="5" />
+    </svg>
+  </p>
+  <span class="loader-pct" id="loaderPct" aria-hidden="true">00%</span>
+  <button type="button" class="loader-skip" id="loaderSkip">Skip intro</button>
+</div>
+<noscript><style>#loader{display:none!important;}body.is-locked{overflow:visible!important;height:auto!important;}</style></noscript>
+<!-- Failsafe. The GSAP tags at the end of <body> are synchronous, so if
+     that CDN hangs, DOMContentLoaded never fires, js/scroll-scene.js
+     never boots and the visitor would sit behind a frozen loader with
+     the page scroll-locked. After 6s this drops the loader and the lock
+     regardless (and tells script.js, which owns the lock, to release
+     it). The Loader cancels this timer the moment it takes over. -->
+<script>
+  window.F5_LOADER_FAILSAFE = setTimeout(function () {
+    var loader = document.getElementById('loader');
+    if (loader) { loader.style.display = 'none'; loader.setAttribute('data-forced', ''); }
+    document.dispatchEvent(new CustomEvent('f5:loader-done'));
+    document.body.classList.remove('is-locked');
+  }, 6000);
+</script>
+
+<!-- ============================================================
+     HEADER
+     ============================================================ -->
+<header class="header" id="siteHeader">
+  <a href="#home" class="brand" aria-label="F5 Architects Studio — home">
+    <svg class="brand-mark" viewBox="0 0 220 120" aria-hidden="true"><use href="#f5-mark"></use></svg>
+    <span class="brand-text">F5 <em>Architects Studio</em></span>
+  </a>
+
+  <nav class="navbar" id="navbar">
+    <a href="#home">Home</a>
+    <a href="#projects">Projects</a>
+    <a href="#portfolio">Portfolio</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <button type="button" class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navbar">
+    <span></span><span></span><span></span>
+  </button>
+</header>
+
+<div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+<!-- Per-section line figures (site plan, section cut, drafting
+     compass, title-block stamp) are injected beside each section's
+     own heading by js/scroll-scene.js — see FIGURES there. Kept out
+     of markup so index.html doesn't carry four inline SVGs. -->
+
+<main id="main">
+
+  <!-- ============================================================
+       HERO — Living Blueprint
+       ============================================================ -->
+  <section id="home" class="hero">
+    <svg class="blueprint" id="blueprint" viewBox="0 0 900 560" preserveAspectRatio="xMaxYMid meet" aria-hidden="true">
+      <line class="bp-line bp-ground" x1="60" y1="470" x2="840" y2="470" />
+      <path class="bp-line bp-roof" d="M240,230 L460,90 L680,230" />
+      <path class="bp-line bp-wall" d="M280,230 L280,470 L640,470 L640,230" />
+      <path class="bp-line bp-div" d="M460,230 L460,470" />
+      <path class="bp-line bp-door" d="M400,470 L400,360 L440,360 L440,470" />
+      <path class="bp-line bp-window" d="M500,300 L580,300 L580,360 L500,360 Z M540,300 L540,360 M500,330 L580,330" />
+      <path class="bp-line bp-dim" d="M280,510 L280,522 M640,510 L640,522 M280,516 L640,516" />
+      <circle class="bp-line bp-node" cx="460" cy="90" r="4" />
+    </svg>
+
+    <div class="hero-inner">
+      <p class="hero-eyebrow"><span class="eyebrow-mark">F5</span> Architects Studio — Djerba, Tunisia</p>
+      <h1 class="hero-title">Refresh<br>Your Space.</h1>
+      <p class="hero-sub">Architecture, transformation and contemporary living — reimagining what already stands rather than starting from nothing.</p>
+      <a href="#projects" class="hero-cta" id="heroScroll">
+        <span>Scroll to explore</span>
+        <svg viewBox="0 0 12 20" aria-hidden="true"><path d="M6 1v17M1 13l5 5 5-5" /></svg>
+      </a>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       FEATURED PROJECT — Dar Nawara
+       Rows (not cards): a big index numeral, a large serif name, a
+       full-width cinematic image, then meta + CTA below. The image
+       gets a subtle scroll parallax (WorkRowsController in script.js)
+       on a dedicated inner wrapper so it never fights the hover-zoom
+       transition living on the <img> itself.
+       ============================================================ -->
+  <section id="projects" class="section projects">
+    <div class="section-frame" data-reveal>
+      <p class="eyebrow"><span class="eyebrow-mark">01</span> Featured Project</p>
+      <h2 class="section-title">Selected Work</h2>
+    </div>
+
+    <div class="work-rows">
+      <article class="work-row" id="darCard" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Open the Dar Nawara project viewer">
+        <span class="work-row-corner tl" aria-hidden="true"></span>
+        <span class="work-row-corner tr" aria-hidden="true"></span>
+        <span class="work-row-corner bl" aria-hidden="true"></span>
+        <span class="work-row-corner br" aria-hidden="true"></span>
+        <span class="work-row-edge top" aria-hidden="true"></span>
+        <span class="work-row-edge bottom" aria-hidden="true"></span>
+        <span class="work-row-edge left" aria-hidden="true"></span>
+        <span class="work-row-edge right" aria-hidden="true"></span>
+
+        <div class="work-row-tb">
+          <span class="tb-cell tb-num">A—01</span>
+          <span class="tb-cell tb-count">20 Boards</span>
+          <span class="tb-cell tb-coord">33.8076° N · 10.8451° E</span>
+        </div>
+        <h3 class="work-row-name">Dar Nawara</h3>
+        <div class="work-row-media">
+          <div class="work-row-media-inner" data-parallax>
+            <picture>
+              <source type="image/avif" srcset="Nawara/optimized/nawaracover-800.avif 800w, Nawara/optimized/nawaracover-1200.avif 1200w, Nawara/optimized/nawaracover-1578.avif 1578w" sizes="(max-width: 760px) 100vw, 88vw">
+              <source type="image/webp" srcset="Nawara/optimized/nawaracover-800.webp 800w, Nawara/optimized/nawaracover-1200.webp 1200w, Nawara/optimized/nawaracover-1578.webp 1578w" sizes="(max-width: 760px) 100vw, 88vw">
+              <img src="nawaracover.jpg" width="1578" height="853" alt="Dar Nawara — white Djerbian villa facade among palm trees at dusk" loading="lazy" decoding="async" data-intro-preload>
+            </picture>
+          </div>
+          <svg class="work-row-dim" viewBox="0 0 400 14" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M2,3 L2,11 M2,7 L398,7 M398,3 L398,11" />
+          </svg>
+          <span class="work-row-open" aria-hidden="true">
+            <svg viewBox="0 0 20 20"><path d="M4 10h12M11 5l5 5-5 5" /></svg>
+          </span>
+        </div>
+        <div class="work-row-foot">
+          <div class="work-row-meta">
+            <p class="work-row-type">Private Residence — a vernacular Djerbian villa, reinterpreted</p>
+            <p class="work-row-loc">Djerba, Tunisia</p>
+          </div>
+          <span class="cta-line">
+            <span>View Project</span>
+            <svg viewBox="0 0 20 10" aria-hidden="true"><path d="M0 5h18M13 1l4 4-4 4" /></svg>
+          </span>
+        </div>
+      </article>
+
+      <article class="work-row" id="butterflackesCard" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Open the Butterflackes project viewer">
+        <span class="work-row-corner tl" aria-hidden="true"></span>
+        <span class="work-row-corner tr" aria-hidden="true"></span>
+        <span class="work-row-corner bl" aria-hidden="true"></span>
+        <span class="work-row-corner br" aria-hidden="true"></span>
+        <span class="work-row-edge top" aria-hidden="true"></span>
+        <span class="work-row-edge bottom" aria-hidden="true"></span>
+        <span class="work-row-edge left" aria-hidden="true"></span>
+        <span class="work-row-edge right" aria-hidden="true"></span>
+
+        <div class="work-row-tb">
+          <span class="tb-cell tb-num">A—02</span>
+          <span class="tb-cell tb-count">4 Boards</span>
+          <span class="tb-cell tb-coord">Less noise. More intention.</span>
+        </div>
+        <h3 class="work-row-name">Butterflackes</h3>
+        <div class="work-row-media">
+          <div class="work-row-media-inner" data-parallax>
+            <picture>
+              <source type="image/avif" srcset="assets/projects/butterflackes/optimized/cover-800.avif 800w, assets/projects/butterflackes/optimized/cover-1200.avif 1200w, assets/projects/butterflackes/optimized/cover-1626.avif 1626w, assets/projects/butterflackes/optimized/cover-2000.avif 2000w" sizes="(max-width: 760px) 100vw, 88vw">
+              <source type="image/webp" srcset="assets/projects/butterflackes/optimized/cover-800.webp 800w, assets/projects/butterflackes/optimized/cover-1200.webp 1200w, assets/projects/butterflackes/optimized/cover-1626.webp 1626w, assets/projects/butterflackes/optimized/cover-2000.webp 2000w" sizes="(max-width: 760px) 100vw, 88vw">
+              <img src="assets/projects/butterflackes/cover.jpg" width="2000" height="1116" alt="Butterflackes — arched retail facade with illuminated signage at dusk" loading="lazy" decoding="async" data-intro-preload>
+            </picture>
+          </div>
+          <svg class="work-row-dim" viewBox="0 0 400 14" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M2,3 L2,11 M2,7 L398,7 M398,3 L398,11" />
+          </svg>
+          <span class="work-row-open" aria-hidden="true">
+            <svg viewBox="0 0 20 20"><path d="M4 10h12M11 5l5 5-5 5" /></svg>
+          </span>
+        </div>
+        <div class="work-row-foot">
+          <div class="work-row-meta">
+            <p class="work-row-type">Commercial Architecture — retail, atmosphere and light</p>
+          </div>
+          <span class="cta-line">
+            <span>View Project</span>
+            <svg viewBox="0 0 20 10" aria-hidden="true"><path d="M0 5h18M13 1l4 4-4 4" /></svg>
+          </span>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       DAR NAWARA VIEWER (overlay)
+       The .viewer-reel is a native vertical scroll-snap track — one
+       full-height <div class="viewer-slide"> per image, built by
+       ProjectGallery in script.js from the same image list used to
+       size the rail/counter. Scrolling/swiping/PageDown all just work
+       for free; JS only listens to scroll position to keep the
+       counter, rail and blurred background in sync. See §12 in
+       js/scroll-scene.js's neighbor, script.js, for the controller.
+       ============================================================ -->
+  <div id="darViewer" class="viewer" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Dar Nawara project viewer">
+    <div class="viewer-bg">
+      <div class="viewer-bg-layer is-active" id="darBgA"></div>
+      <div class="viewer-bg-layer" id="darBgB"></div>
+    </div>
+
+    <span class="viewer-topbar-title" aria-hidden="true">Dar Nawara</span>
+    <button type="button" class="viewer-close" id="darClose" aria-label="Close project viewer">
+      <svg viewBox="0 0 20 20"><path d="M3 3l14 14M17 3L3 17" /></svg>
+    </button>
+
+    <div class="viewer-frame">
+      <div class="viewer-reel" id="darReel"></div>
+
+      <div class="viewer-rail" id="darRail" aria-hidden="true"></div>
+
+      <div class="viewer-nav-pair">
+        <button type="button" class="viewer-nav prev" id="darPrev" aria-label="Previous image">
+          <svg viewBox="0 0 20 20"><path d="M13 3L6 10l7 7" /></svg>
+        </button>
+        <button type="button" class="viewer-nav next" id="darNext" aria-label="Next image">
+          <svg viewBox="0 0 20 20"><path d="M7 3l7 7-7 7" /></svg>
+        </button>
+      </div>
+    </div>
+
+    <footer class="viewer-foot">
+      <span class="viewer-count"><span id="darCurrent">01</span> / <span id="darTotal">20</span></span>
+      <span class="viewer-hint">Scroll, swipe or use ↑ ↓</span>
+    </footer>
+  </div>
+
+  <!-- ============================================================
+       BUTTERFLACKES VIEWER (overlay) — mirrors the Dar Nawara viewer
+       structure/CSS exactly; see ProjectGallery in script.js.
+       ============================================================ -->
+  <div id="butterflackesViewer" class="viewer" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Butterflackes project viewer">
+    <div class="viewer-bg">
+      <div class="viewer-bg-layer is-active" id="butterflackesBgA"></div>
+      <div class="viewer-bg-layer" id="butterflackesBgB"></div>
+    </div>
+
+    <span class="viewer-topbar-title" aria-hidden="true">Butterflackes</span>
+    <button type="button" class="viewer-close" id="butterflackesClose" aria-label="Close project viewer">
+      <svg viewBox="0 0 20 20"><path d="M3 3l14 14M17 3L3 17" /></svg>
+    </button>
+
+    <div class="viewer-frame">
+      <div class="viewer-reel" id="butterflackesReel"></div>
+
+      <div class="viewer-rail" id="butterflackesRail" aria-hidden="true"></div>
+
+      <div class="viewer-nav-pair">
+        <button type="button" class="viewer-nav prev" id="butterflackesPrev" aria-label="Previous image">
+          <svg viewBox="0 0 20 20"><path d="M13 3L6 10l7 7" /></svg>
+        </button>
+        <button type="button" class="viewer-nav next" id="butterflackesNext" aria-label="Next image">
+          <svg viewBox="0 0 20 20"><path d="M7 3l7 7-7 7" /></svg>
+        </button>
+      </div>
+    </div>
+
+    <footer class="viewer-foot">
+      <span class="viewer-count"><span id="butterflackesCurrent">01</span> / <span id="butterflackesTotal">04</span></span>
+      <span class="viewer-hint">Scroll, swipe or use ↑ ↓</span>
+    </footer>
+  </div>
+
+  <!-- ============================================================
+       ABOUT
+       ============================================================ -->
+  <section id="about" class="section about">
+    <div class="about-grid">
+      <div class="about-head">
+        <p class="eyebrow">About</p>
+        <h2 class="section-title">Studio<br>Statement</h2>
+      </div>
+      <div class="about-body">
+        <p class="about-lead">Architecture is not only about creating. It is about refreshing what already exists.</p>
+        <svg class="about-line" viewBox="0 0 400 40" aria-hidden="true"><path d="M0,20 L140,20 M160,20 L166,10 L172,30 L178,10 L184,30 L190,20 L400,20" /></svg>
+        <p>As architects, we carry the responsibility of preserving and elevating the architectural heritage passed down to us — inscribing it in the present while projecting it toward the future, without ever betraying its soul.</p>
+        <p>Refresh, for F5, means exactly this: a dialogue between memory and modernity. Clean lines, balanced volumes and a quiet minimalism let each space breathe — an architecture that respects where it comes from while designing where it is going.</p>
+        <p class="about-sign">— Ghassen Berkaoui, F5 Architects Studio</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       PORTFOLIO — F5 Art
+       ============================================================ -->
+  <section id="portfolio" class="section portfolio">
+    <div class="section-frame">
+      <p class="eyebrow">Portfolio</p>
+      <h2 class="section-title">F5 Art — Visual Studies</h2>
+      <p class="section-lede">A working mood board of architectural studies — light, rhythm, threshold, form — assembled alongside the studio's project work.</p>
+    </div>
+
+    <div class="art-grid" id="artGrid">
+      <figure class="art-item art-a" data-index="0" data-title="Threshold" data-note="Study I — Line &amp; Shadow">
+        <picture>
+          <source type="image/avif" srcset="assets/portfolio/optimized/threshold-800.avif 800w, assets/portfolio/optimized/threshold-1200.avif 1200w, assets/portfolio/optimized/threshold-1400.avif 1400w" sizes="(max-width: 760px) 100vw, (max-width: 980px) 88vw, 51vw">
+          <source type="image/webp" srcset="assets/portfolio/optimized/threshold-800.webp 800w, assets/portfolio/optimized/threshold-1200.webp 1200w, assets/portfolio/optimized/threshold-1400.webp 1400w" sizes="(max-width: 760px) 100vw, (max-width: 980px) 88vw, 51vw">
+          <img src="assets/portfolio/threshold.jpg" width="1400" height="2489" alt="Deep-set arched doorway in a raw white stucco wall against a clear blue sky" loading="lazy" decoding="async">
+        </picture>
+      </figure>
+      <figure class="art-item art-b" data-index="1" data-title="Ascension" data-note="Study II — Vertical Rhythm">
+        <picture>
+          <source type="image/avif" srcset="assets/portfolio/optimized/ascension-800.avif 800w, assets/portfolio/optimized/ascension-1200.avif 1200w, assets/portfolio/optimized/ascension-1600.avif 1600w" sizes="(max-width: 760px) 100vw, (max-width: 980px) 44vw, 37vw">
+          <source type="image/webp" srcset="assets/portfolio/optimized/ascension-800.webp 800w, assets/portfolio/optimized/ascension-1200.webp 1200w, assets/portfolio/optimized/ascension-1600.webp 1600w" sizes="(max-width: 760px) 100vw, (max-width: 980px) 44vw, 37vw">
+          <img src="assets/portfolio/ascension.jpg" width="1600" height="744" alt="White cubist staircase rising past a cactus garden" loading="lazy" decoding="async">
+        </picture>
+      </figure>
+      <figure class="art-item art-c" data-index="2" data-title="Canopy" data-note="Study III — Volume &amp; Shade">
+        <picture>
+          <source type="image/avif" srcset="assets/portfolio/optimized/canopy-800.avif 800w, assets/portfolio/optimized/canopy-1200.avif 1200w, assets/portfolio/optimized/canopy-1600.avif 1600w" sizes="(max-width: 760px) 100vw, (max-width: 980px) 44vw, 37vw">
+          <source type="image/webp" srcset="assets/portfolio/optimized/canopy-800.webp 800w, assets/portfolio/optimized/canopy-1200.webp 1200w, assets/portfolio/optimized/canopy-1600.webp 1600w" sizes="(max-width: 760px) 100vw, (max-width: 980px) 44vw, 37vw">
+          <img src="assets/portfolio/canopy.jpg" width="1600" height="899" alt="Arched arcade storefront with deep shade and olive trees" loading="lazy" decoding="async">
+        </picture>
+      </figure>
+      <figure class="art-item art-d" data-index="3" data-title="Silhouette" data-note="Study IV — Form &amp; Texture">
+        <picture>
+          <source type="image/avif" srcset="assets/portfolio/optimized/silhouette-800.avif 800w, assets/portfolio/optimized/silhouette-1200.avif 1200w, assets/portfolio/optimized/silhouette-1600.avif 1600w" sizes="(max-width: 760px) 100vw, (max-width: 980px) 88vw, 30vw">
+          <source type="image/webp" srcset="assets/portfolio/optimized/silhouette-800.webp 800w, assets/portfolio/optimized/silhouette-1200.webp 1200w, assets/portfolio/optimized/silhouette-1600.webp 1600w" sizes="(max-width: 760px) 100vw, (max-width: 980px) 88vw, 30vw">
+          <img src="assets/portfolio/silhouette.jpg" width="1600" height="744" alt="Angular white villa volumes against the sky" loading="lazy" decoding="async">
+        </picture>
+      </figure>
+      <figure class="art-item art-e" data-index="4" data-title="Cantilever" data-note="Study V — Balance &amp; Mass">
+        <picture>
+          <source type="image/avif" srcset="assets/portfolio/optimized/cantilever-800.avif 800w, assets/portfolio/optimized/cantilever-1200.avif 1200w, assets/portfolio/optimized/cantilever-1600.avif 1600w" sizes="(max-width: 760px) 100vw, (max-width: 980px) 88vw, 59vw">
+          <source type="image/webp" srcset="assets/portfolio/optimized/cantilever-800.webp 800w, assets/portfolio/optimized/cantilever-1200.webp 1200w, assets/portfolio/optimized/cantilever-1600.webp 1600w" sizes="(max-width: 760px) 100vw, (max-width: 980px) 88vw, 59vw">
+          <img src="assets/portfolio/cantilever.jpg" width="1600" height="900" alt="Villa facade with a dark cantilevered volume over the entrance" loading="lazy" decoding="async">
+        </picture>
+      </figure>
+    </div>
+  </section>
+
+  <div id="artViewer" class="viewer viewer-art" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Portfolio artwork viewer">
+    <button type="button" class="viewer-close" id="artClose" aria-label="Close artwork viewer">
+      <svg viewBox="0 0 20 20"><path d="M3 3l14 14M17 3L3 17" /></svg>
+    </button>
+    <div class="viewer-stage">
+      <button type="button" class="viewer-nav prev" id="artPrev" aria-label="Previous artwork">
+        <svg viewBox="0 0 20 20"><path d="M13 3L6 10l7 7" /></svg>
+      </button>
+      <figure class="art-frame">
+        <picture>
+          <source id="artSrcAvif" type="image/avif" sizes="(max-width: 760px) 100vw, 780px">
+          <source id="artSrcWebp" type="image/webp" sizes="(max-width: 760px) 100vw, 780px">
+          <img id="artImg" src="" alt="">
+        </picture>
+        <figcaption>
+          <span class="art-frame-num" id="artNum">01</span>
+          <span class="art-frame-title" id="artTitle">Title</span>
+          <span class="art-frame-note" id="artNote">Note</span>
+        </figcaption>
+      </figure>
+      <button type="button" class="viewer-nav next" id="artNext" aria-label="Next artwork">
+        <svg viewBox="0 0 20 20"><path d="M7 3l7 7-7 7" /></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       CONTACT
+       ============================================================ -->
+  <!-- TODO (pre-launch): the email and phone number in .contact-links
+       below are PLACEHOLDERS — hello@f5architects.studio does not exist
+       and +216 XX XXX XXX / tel:+21600000000 is not a real number.
+       Replace both (the href AND the visible text) with the studio's
+       real contact details before launch. Same note in README.md. -->
+  <section id="contact" class="section contact">
+    <picture>
+      <source type="image/avif" srcset="assets/optimized/contact-bg-800.avif 800w, assets/optimized/contact-bg-1200.avif 1200w, assets/optimized/contact-bg-1626.avif 1626w, assets/optimized/contact-bg-2200.avif 2200w" sizes="100vw">
+      <source type="image/webp" srcset="assets/optimized/contact-bg-800.webp 800w, assets/optimized/contact-bg-1200.webp 1200w, assets/optimized/contact-bg-1626.webp 1626w, assets/optimized/contact-bg-2200.webp 2200w" sizes="100vw">
+      <img class="contact-bg" src="assets/contact-bg.jpg" width="2200" height="1228" alt="" aria-hidden="true" loading="lazy" decoding="async">
+    </picture>
+    <div class="contact-overlay" aria-hidden="true"></div>
+    <div class="contact-inner">
+      <p class="eyebrow eyebrow-light">Contact</p>
+      <h2 class="contact-title">Let's Refresh<br>Your Space.</h2>
+      <div class="contact-links">
+        <a class="contact-link" href="mailto:hello@f5architects.studio">
+          <span class="contact-label">Email</span>
+          <span class="contact-value">hello@f5architects.studio</span>
+        </a>
+        <a class="contact-link" href="tel:+21600000000">
+          <span class="contact-label">Phone</span>
+          <span class="contact-value">+216 XX XXX XXX</span>
+        </a>
+        <div class="contact-link">
+          <span class="contact-label">Studio</span>
+          <span class="contact-value">Djerba, Tunisia</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ============================================================
+     FOOTER
+     ============================================================ -->
+<footer class="footer">
+  <picture>
+    <source type="image/avif" srcset="Nawara/optimized/back-824.avif 824w" sizes="100vw">
+    <source type="image/webp" srcset="Nawara/optimized/back-824.webp 824w" sizes="100vw">
+    <img class="footer-bg" src="Nawara/back.png" width="824" height="499" alt="" aria-hidden="true" loading="lazy" decoding="async">
+  </picture>
+  <div class="footer-overlay" aria-hidden="true"></div>
+  <div class="footer-inner">
+    <svg class="footer-mark" viewBox="0 0 220 120" aria-hidden="true"><use href="#f5-mark"></use></svg>
+    <p class="footer-tagline">Refresh Your Space</p>
+    <p class="footer-copy">© <span id="footerYear">2026</span> Ghassen Berkaoui — F5 Architects Studio. All rights reserved.</p>
+  </div>
+</footer>
+
+<div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+
+<script src="script.js"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/ScrollTrigger.min.js"></script>
+<script src="js/scroll-scene.js"></script>
+</body>
+</html>
